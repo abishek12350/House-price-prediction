@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HousePredict — AI Construction Cost Estimator India</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     LANDING PAGE
+══════════════════════════════════════════ -->
+<div id="page-landing" class="page active">
+  <div class="hero-bg"><canvas id="houseCanvas"></canvas></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="pulse-dot"></span> AI-Powered · Real-time Prices · All India</div>
+    <h1 class="hero-title">House Price<br>Prediction</h1>
+    <p class="hero-sub">Estimate construction costs for your dream home using live material prices — cement, sand, stone, and labour — powered by AI across all Indian states.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showPage('page-signup')">Get Started Free</button>
+      <button class="btn-outline" onclick="showPage('page-login')">Sign In</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-val accent">₹ Live</div><div class="stat-lbl">Material Prices</div></div>
+      <div class="stat-item"><div class="stat-val gold">AI</div><div class="stat-lbl">Prediction Engine</div></div>
+      <div class="stat-item"><div class="stat-val green">36</div><div class="stat-lbl">States &amp; UTs</div></div>
+      <div class="stat-item"><div class="stat-val purple">Instant</div><div class="stat-lbl">Cost Breakdown</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SIGN UP PAGE
+══════════════════════════════════════════ -->
+<div id="page-signup" class="page">
+  <div class="auth-wrap">
+    <div class="auth-visual">
+      <canvas id="signupCanvas"></canvas>
+      <div class="auth-visual-text">
+        <h2>Build Your<br>Dream Home</h2>
+        <p>Get accurate construction cost estimates with live Indian market prices</p>
+        <div class="feature-tags">
+          <span class="tag">✓ All 36 States &amp; Union Territories</span>
+          <span class="tag">✓ District-wise cost variation</span>
+          <span class="tag">✓ Worker salary included</span>
+          <span class="tag">✓ AI-powered predictions</span>
+        </div>
+      </div>
+    </div>
+    <div class="auth-form-side">
+      <div class="auth-box">
+        <div class="auth-logo">🏠 House<span>Predict</span></div>
+        <h2 class="auth-title">Create Account</h2>
+        <p class="auth-sub">Start predicting your construction costs</p>
+        <div id="signup-err"></div>
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input class="form-input" id="su-name" type="text" placeholder="Rajesh Kumar">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input class="form-input" id="su-phone" type="tel" placeholder="+91 98765 43210">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input" id="su-email" type="email" placeholder="rajesh@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-input" id="su-pass" type="password" placeholder="Min 6 characters">
+        </div>
+        <button class="btn-primary btn-block" onclick="doSignup()">Create Account →</button>
+        <p class="auth-switch">Already have an account? <a onclick="showPage('page-login')">Sign in</a></p>
+        <p class="auth-switch mt-sm"><a onclick="showPage('page-landing')">← Back to home</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     LOGIN PAGE
+══════════════════════════════════════════ -->
+<div id="page-login" class="page">
+  <div class="auth-wrap">
+    <div class="auth-visual">
+      <canvas id="loginCanvas"></canvas>
+      <div class="auth-visual-text">
+        <h2>Welcome Back</h2>
+        <p>Your construction cost estimates are waiting</p>
+        <div class="login-stats">
+          <div class="login-stat-card"><div class="lsc-val gold">₹2.4Cr</div><div class="lsc-lbl">Avg 3BHK cost</div></div>
+          <div class="login-stat-card"><div class="lsc-val green">Live</div><div class="lsc-lbl">Market Rates</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="auth-form-side">
+      <div class="auth-box">
+        <div class="auth-logo">🏠 House<span>Predict</span></div>
+        <h2 class="auth-title">Sign In</h2>
+        <p class="auth-sub">Continue to your dashboard</p>
+        <div id="login-err"></div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input class="form-input" id="li-phone" type="tel" placeholder="+91 98765 43210">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-input" id="li-pass" type="password" placeholder="Your password">
+        </div>
+        <button class="btn-primary btn-block" onclick="doLogin()">Sign In →</button>
+        <p class="auth-switch">Don't have an account? <a onclick="showPage('page-signup')">Sign up free</a></p>
+        <p class="auth-switch mt-sm"><a onclick="showPage('page-landing')">← Back to home</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     DASHBOARD
+══════════════════════════════════════════ -->
+<div id="page-dash" class="page">
+  <div class="topbar">
+    <div class="logo-sm">🏠 House<span>Predict</span></div>
+    <div class="topbar-right">
+      <div class="user-pill">
+        <div class="avatar" id="user-avatar">RK</div>
+        <div>
+          <div style="font-size:0.88rem;font-weight:500;" id="user-name-disp">User</div>
+          <div style="font-size:0.72rem;color:var(--muted);" id="user-email-disp">user@email.com</div>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="doLogout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="dash-body">
+    <!-- TAB NAV -->
+    <div class="dash-tabs">
+      <button class="dash-tab active" onclick="switchTab('tab-estimate')" id="btn-tab-estimate">💰 Cost Estimate</button>
+      <button class="dash-tab" onclick="switchTab('tab-model')" id="btn-tab-model">🏠 3D House Model</button>
+      <button class="dash-tab" onclick="switchTab('tab-plan')" id="btn-tab-plan">📐 Floor Plan</button>
+    </div>
+
+    <!-- TAB: COST ESTIMATE -->
+    <div id="tab-estimate" class="tab-panel active">
+    <h2 class="section-title">Estimate Construction Cost</h2>
+    <div class="dash-grid">
+
+      <!-- ── LEFT COLUMN: INPUTS ── -->
+      <div>
+
+        <!-- Location Card -->
+        <div class="card" style="margin-bottom:1.5rem;">
+          <div class="card-title">📍 Location Details</div>
+          <div class="form-group">
+            <label class="form-label">State / Union Territory</label>
+            <select class="form-input" id="state-sel" onchange="onStateChange()">
+              <option value="">— Select State —</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">District</label>
+            <select class="form-input" id="district-sel" onchange="calcPreview()" disabled>
+              <option value="">— Select District —</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Property Card -->
+        <div class="card">
+          <div class="card-title">🏗️ Property Details</div>
+
+          <div class="slider-wrap">
+            <div class="slider-row">
+              <span class="slider-label">Land Area (sq ft)</span>
+              <span class="slider-val" id="v-sqft">1200</span>
+            </div>
+            <input type="range" min="200" max="10000" step="50" value="1200"
+              oninput="setVal('v-sqft',this.value);calcPreview()" id="r-sqft">
+          </div>
+
+          <div class="slider-wrap">
+            <div class="slider-row">
+              <span class="slider-label">Number of Floors</span>
+              <span class="slider-val" id="v-floors">2</span>
+            </div>
+            <input type="range" min="1" max="6" step="1" value="2"
+              oninput="setVal('v-floors',this.value);calcPreview()" id="r-floors">
+          </div>
+
+          <div class="slider-wrap">
+            <div class="slider-row">
+              <span class="slider-label">Bedrooms</span>
+              <span class="slider-val" id="v-beds">3</span>
+            </div>
+            <input type="range" min="1" max="10" step="1" value="3"
+              oninput="setVal('v-beds',this.value);calcPreview()" id="r-beds">
+          </div>
+
+          <div class="slider-wrap">
+            <div class="slider-row">
+              <span class="slider-label">Bathrooms</span>
+              <span class="slider-val" id="v-baths">2</span>
+            </div>
+            <input type="range" min="1" max="8" step="1" value="2"
+              oninput="setVal('v-baths',this.value);calcPreview()" id="r-baths">
+          </div>
+
+          <!-- Duration -->
+          <div class="slider-wrap">
+            <div class="slider-row">
+              <span class="slider-label">Construction Duration (days)</span>
+              <span class="slider-val" id="v-days">180</span>
+            </div>
+            <input type="range" min="30" max="730" step="10" value="180"
+              oninput="setVal('v-days',this.value);calcPreview()" id="r-days">
+            <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--muted);margin-top:4px;">
+              <span>30 days</span><span>~2 years</span>
+            </div>
+          </div>
+
+          <!-- Workers -->
+          <div class="slider-wrap">
+            <div class="slider-row">
+              <span class="slider-label">Number of Workers</span>
+              <span class="slider-val" id="v-workers">8</span>
+            </div>
+            <input type="range" min="2" max="50" step="1" value="8"
+              oninput="setVal('v-workers',this.value);calcPreview()" id="r-workers">
+          </div>
+
+          <div class="toggle-section">
+            <div class="form-label">Car Parking</div>
+            <div class="toggle-row">
+              <button class="toggle-btn active" id="park-yes" onclick="setParking('yes')">✓ Yes, Include</button>
+              <button class="toggle-btn" id="park-no" onclick="setParking('no')">✗ No Parking</button>
+            </div>
+          </div>
+
+          <div class="toggle-section">
+            <div class="form-label">Construction Quality</div>
+            <div class="toggle-row">
+              <button class="toggle-btn active" id="q-standard" onclick="setQuality('standard')">Standard</button>
+              <button class="toggle-btn" id="q-premium" onclick="setQuality('premium')">Premium</button>
+              <button class="toggle-btn" id="q-luxury" onclick="setQuality('luxury')">Luxury</button>
+            </div>
+          </div>
+
+          <button class="predict-btn" id="pred-btn" onclick="predictPrice()">
+            🤖 Predict with AI
+          </button>
+        </div>
+      </div>
+
+      <!-- ── RIGHT COLUMN: RESULTS ── -->
+      <div>
+
+        <!-- Live Material Prices -->
+        <div class="card" style="margin-bottom:1.5rem;">
+          <div class="card-title"><span class="pulse-dot"></span>Live Material Prices (India)</div>
+          <div class="material-grid">
+            <div class="mat-item"><div class="mat-icon">🪨</div><div class="mat-name">Stone (cu.ft)</div><div class="mat-price" id="mp-stone">₹95</div></div>
+            <div class="mat-item"><div class="mat-icon">🏖️</div><div class="mat-name">Sand (cu.ft)</div><div class="mat-price" id="mp-sand">₹42</div></div>
+            <div class="mat-item"><div class="mat-icon">🏭</div><div class="mat-name">Cement (bag)</div><div class="mat-price" id="mp-cement">₹380</div></div>
+            <div class="mat-item"><div class="mat-icon">🧱</div><div class="mat-name">Bricks (1000)</div><div class="mat-price" id="mp-brick">₹7200</div></div>
+            <div class="mat-item"><div class="mat-icon">🔩</div><div class="mat-name">Steel (kg)</div><div class="mat-price" id="mp-steel">₹68</div></div>
+            <div class="mat-item"><div class="mat-icon">🪟</div><div class="mat-name">Glass (sqft)</div><div class="mat-price" id="mp-glass">₹85</div></div>
+          </div>
+          <p class="mat-note">Rates indicative · Updated daily · Prices vary by supplier &amp; region</p>
+        </div>
+
+        <!-- Quick Estimate (always visible) -->
+        <div class="card" id="quick-card">
+          <div class="card-title">📊 Cost Breakdown</div>
+          <div class="breakdown-list" id="quick-breakdown-list">
+            <div class="breakdown-row"><span class="br-label">Built-up area</span><span id="qb-area">—</span></div>
+            <div class="sep-light"></div>
+            <div class="bsec-title">🪨 Materials</div>
+            <div class="breakdown-row sub"><span class="br-label">Stone</span><span id="qb-stone">—</span></div>
+            <div class="breakdown-row sub"><span class="br-label">Sand</span><span id="qb-sand">—</span></div>
+            <div class="breakdown-row sub"><span class="br-label">Cement</span><span id="qb-cement">—</span></div>
+            <div class="breakdown-row sub"><span class="br-label">Bricks</span><span id="qb-bricks">—</span></div>
+            <div class="breakdown-row sub"><span class="br-label">Steel</span><span id="qb-steel">—</span></div>
+            <div class="breakdown-row sub"><span class="br-label">Glass &amp; misc</span><span id="qb-glass">—</span></div>
+            <div class="breakdown-row subtotal"><span>Materials Subtotal</span><span id="qb-mat-total">—</span></div>
+            <div class="sep-light"></div>
+            <div class="bsec-title">👷 Labour</div>
+            <div class="breakdown-row sub"><span class="br-label">Worker salaries</span><span id="qb-labour">—</span></div>
+            <div class="breakdown-row sub"><span class="br-label">Skilled labour</span><span id="qb-skilled">—</span></div>
+            <div class="breakdown-row subtotal"><span>Labour Subtotal</span><span id="qb-labour-total">—</span></div>
+            <div class="sep-light"></div>
+            <div class="bsec-title">🏠 Construction</div>
+            <div class="breakdown-row sub"><span class="br-label">Finishing &amp; interiors</span><span id="qb-finish">—</span></div>
+            <div class="breakdown-row sub"><span class="br-label">Electrical &amp; plumbing</span><span id="qb-elec">—</span></div>
+            <div class="breakdown-row sub"><span class="br-label">Bathrooms</span><span id="qb-baths-cost">—</span></div>
+            <div class="breakdown-row sub"><span class="br-label">Car parking slab</span><span id="qb-park">—</span></div>
+            <div class="sep-light"></div>
+            <div class="breakdown-row total-row"><span>Grand Total</span><span id="qb-total">—</span></div>
+          </div>
+        </div>
+
+        <!-- Duration info -->
+        <div class="card" style="margin-top:1.5rem;" id="duration-card">
+          <div class="card-title">⏱️ Construction Timeline</div>
+          <div class="timeline-grid" id="timeline-info">
+            <div class="tl-item"><div class="tl-val" id="tl-days">—</div><div class="tl-lbl">Total Days</div></div>
+            <div class="tl-item"><div class="tl-val" id="tl-months">—</div><div class="tl-lbl">Months</div></div>
+            <div class="tl-item"><div class="tl-val" id="tl-workers">—</div><div class="tl-lbl">Workers</div></div>
+            <div class="tl-item"><div class="tl-val" id="tl-daily">—</div><div class="tl-lbl">Daily Cost</div></div>
+          </div>
+        </div>
+
+        <!-- AI Result -->
+        <div id="ai-result-wrap" class="result-card" style="display:none;margin-top:1.5rem;">
+          <div class="result-glow"></div>
+          <div class="result-inner">
+            <div class="result-label">🤖 AI Predicted Construction Cost</div>
+            <div class="result-amount" id="ai-price">₹0</div>
+            <div class="result-range" id="ai-range">Range: ₹0 – ₹0</div>
+            <div class="result-tags" id="ai-tags"></div>
+            <div class="sep"></div>
+            <!-- AI material split -->
+            <div class="ai-breakdown" id="ai-breakdown-section" style="display:none;">
+              <div class="ai-bsec-title">Detailed Cost Split (AI)</div>
+              <div id="ai-breakdown-rows"></div>
+            </div>
+            <div class="sep" id="ai-sep2" style="display:none;"></div>
+            <div class="result-explanation" id="ai-explanation"></div>
+          </div>
+        </div>
+
+        <div id="ai-loading" style="display:none;text-align:center;padding:2rem;">
+          <div class="loading-ring"></div>
+          <p class="loading-text">AI is analyzing market conditions…</p>
+        </div>
+
+      </div>
+    </div>
+    </div> <!-- end tab-estimate -->
+
+    <!-- TAB: 3D HOUSE MODEL -->
+    <div id="tab-model" class="tab-panel">
+      <h2 class="section-title">3D House Model</h2>
+      <p class="section-sub">Interactive 3D preview — updates based on your property details</p>
+      <div class="model-layout">
+        <div class="model-controls card">
+          <div class="card-title">🎛️ Model Controls</div>
+          <div class="ctrl-group">
+            <label class="form-label">Rotate</label>
+            <div class="ctrl-row">
+              <button class="ctrl-btn" onclick="model3d.rotateLeft()">◀ Left</button>
+              <button class="ctrl-btn" onclick="model3d.rotateRight()">Right ▶</button>
+            </div>
+          </div>
+          <div class="ctrl-group">
+            <label class="form-label">View Angle</label>
+            <div class="ctrl-row">
+              <button class="ctrl-btn" onclick="model3d.setView('front')">Front</button>
+              <button class="ctrl-btn" onclick="model3d.setView('side')">Side</button>
+              <button class="ctrl-btn" onclick="model3d.setView('top')">Top</button>
+            </div>
+          </div>
+          <div class="ctrl-group">
+            <label class="form-label">Zoom</label>
+            <div class="ctrl-row">
+              <button class="ctrl-btn" onclick="model3d.zoom(1.2)">＋ Zoom In</button>
+              <button class="ctrl-btn" onclick="model3d.zoom(0.8)">－ Zoom Out</button>
+            </div>
+          </div>
+          <div class="ctrl-group">
+            <label class="form-label">Style</label>
+            <div class="ctrl-row wrap">
+              <button class="ctrl-btn active" id="style-wire" onclick="model3d.setStyle('wireframe')">Wireframe</button>
+              <button class="ctrl-btn" id="style-solid" onclick="model3d.setStyle('solid')">Solid</button>
+              <button class="ctrl-btn" id="style-night" onclick="model3d.setStyle('night')">Night</button>
+            </div>
+          </div>
+          <div class="model-info card" style="margin-top:1.2rem;background:var(--dark3);">
+            <div class="card-title" style="font-size:.85rem;">📊 Property Summary</div>
+            <div id="model-summary" class="model-summary-grid"></div>
+          </div>
+        </div>
+        <div class="model-canvas-wrap card">
+          <canvas id="houseModel3D" width="700" height="520"></canvas>
+          <div class="model-hint">Drag to rotate · Scroll to zoom · Click views above</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: FLOOR PLAN -->
+    <div id="tab-plan" class="tab-panel">
+      <h2 class="section-title">House Floor Plan</h2>
+      <p class="section-sub">Auto-generated floor plan based on your bedroom and bathroom count</p>
+      <div class="plan-layout">
+        <div class="plan-controls card">
+          <div class="card-title">🏗️ Plan Options</div>
+          <div class="ctrl-group">
+            <label class="form-label">Layout Style</label>
+            <div class="ctrl-row wrap">
+              <button class="ctrl-btn active" id="plan-compact" onclick="floorPlan.setLayout('compact')">Compact</button>
+              <button class="ctrl-btn" id="plan-open" onclick="floorPlan.setLayout('open')">Open Plan</button>
+              <button class="ctrl-btn" id="plan-luxury" onclick="floorPlan.setLayout('luxury')">Luxury</button>
+            </div>
+          </div>
+          <div class="ctrl-group">
+            <label class="form-label">Show Floor</label>
+            <div class="ctrl-row wrap" id="floor-btns"></div>
+          </div>
+          <div class="ctrl-group">
+            <label class="form-label">Display Options</label>
+            <div class="ctrl-row wrap">
+              <button class="ctrl-btn active" id="show-labels" onclick="floorPlan.toggleLabels()">Labels</button>
+              <button class="ctrl-btn active" id="show-dims" onclick="floorPlan.toggleDims()">Dimensions</button>
+              <button class="ctrl-btn active" id="show-furniture" onclick="floorPlan.toggleFurniture()">Furniture</button>
+            </div>
+          </div>
+          <div class="plan-legend card" style="margin-top:1.2rem;background:var(--dark3);">
+            <div class="card-title" style="font-size:.85rem;">🎨 Legend</div>
+            <div class="legend-grid" id="plan-legend"></div>
+          </div>
+        </div>
+        <div class="plan-canvas-wrap card">
+          <canvas id="floorPlanCanvas" width="700" height="600"></canvas>
+          <div class="plan-stats" id="plan-stats"></div>
+          <div class="model-hint">Floor plan auto-generated from your property inputs</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
